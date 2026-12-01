@@ -1,0 +1,111 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f3ff;
+    margin: 0;
+    padding: 30px;
+    color: #333;
+}
+
+h2 {
+    color: #6d28d9;
+}
+
+.container {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+input {
+    padding: 10px;
+    width: 95%;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+button, .btn {
+    background-color: #7c3aed;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+button:hover, .btn:hover {
+    background-color: #5b21b6;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: white;
+}
+
+th {
+    background-color: #7c3aed;
+    color: white;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+tr:nth-child(even) {
+    background-color: #f5f3ff;
+}
+
+a {
+    color: #6d28d9;
+}
+
+
+
+.login-container {
+    width: 100%;
+    max-width: 400px;
+    margin: 80px auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.login-container h2,
+.login-container h3 {
+    text-align: center;
+}
+
+.login-container form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+}
+
+.login-container label {
+    display: block;
+    margin: 0;
+}
+
+.login-container input {
+    display: block;
+    width: 100%;
+    margin: 0;
+}
+
+.login-container button {
+    display: block;
+    width: 100%;
+    margin: 5px 0 0;
+    padding: 12px;
+}
+
+

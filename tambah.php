@@ -1,33 +1,68 @@
-<?php
 
+<?php
+session_start();
+
+require_once 'classes/Authorization.php';
 require_once 'config/koneksi.php';
 require_once 'classes/BarangATK.php';
+
+Authorization::cekLogin();
 
 $koneksi = new Koneksi();
 $barang = new BarangATK($koneksi);
 
-if (isset($_POST['simpan'])) {
-    $barang->tambahData(
-        $_POST['kode'],
-        $_POST['nama'],
-        $_POST['kategori'],
-        $_POST['harga'],
-        $_POST['stok']
-    );
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+
+    $kode = $_POST['kode_barang'];
+    $nama = $_POST['nama_barang'];
+    $kategori = $_POST['kategori'];
+    $harga = $_POST['harga'];
+    $stok = $_POST['stok'];
+
+    $barang->tambahData($kode, $nama, $kategori, $harga, $stok);
 
     header("Location: index.php");
     exit;
 }
 ?>
 
-<h2>Tambah Barang</h2>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Tambah Barang</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
 
-<form method="POST">
-    Kode: <input type="text" name="kode" required><br><br>
-    Nama: <input type="text" name="nama" required><br><br>
-    Kategori: <input type="text" name="kategori" required><br><br>
-    Harga: <input type="number" name="harga" required><br><br>
-    Stok: <input type="number" name="stok" required><br><br>
+<div class="container">
 
-    <button type="submit" name="simpan">Simpan</button>
-</form>
+    <h2>Tambah Barang ATK</h2>
+
+    <form method="POST">
+
+        <label>Kode Barang</label>
+        <input type="text" name="kode_barang" required>
+
+        <label>Nama Barang</label>
+        <input type="text" name="nama_barang" required>
+
+        <label>Kategori</label>
+        <input type="text" name="kategori" required>
+
+        <label>Harga</label>
+        <input type="number" name="harga" min="0" required>
+
+        <label>Stok</label>
+        <input type="number" name="stok" min="0" required>
+
+        <button type="submit">Simpan</button>
+
+        <a href="index.php" class="btn">Kembali</a>
+
+    </form>
+
+</div>
+
+</body>
+</html>
