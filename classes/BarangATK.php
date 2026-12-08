@@ -21,12 +21,22 @@ class BarangATK extends Barang {
         (kode_barang, nama_barang, kategori, harga, stok)
         VALUES ('$kode', '$nama', '$kategori', '$harga', '$stok')";
 
-        return $this->db->query($sql);
+        $hasil = $this->db->query($sql);
+
+        if($hasil){
+            $this->catatAktivitas("Menambahkan barang : $nama");
+        }
+
+        return $hasil;
     }
 
     public function hapusData($id) {
         $sql = "DELETE FROM barang WHERE id = $id";
-        return $this->db->query($sql);
+        $hasil = $this->db->query($sql);
+        if ($hasil){
+            $this->catatAktivitas("Menghapus barang dengan ID: $id");
+        }
+        return $hasil;
     }
 
     public function ambilData($id) {
@@ -44,7 +54,17 @@ class BarangATK extends Barang {
                 harga = '$harga',
                 stok = '$stok'
                 WHERE id = $id";
+        
+        $hasil = $this->db->query($sql);
 
-        return $this->db->query($sql);
+        if ($hasil){
+            $this->catatAktivitas("Mengubah data barang :$nama");
+        }
+        return $hasil;
+    }
+
+    public function tampilanRiwayatAktivitas()
+    {
+        return parent::tampilkanRiwayatAktivitas();
     }
 }

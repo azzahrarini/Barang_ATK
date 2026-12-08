@@ -19,10 +19,14 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $harga = $_POST['harga'];
     $stok = $_POST['stok'];
 
-    $barang->tambahData($kode, $nama, $kategori, $harga, $stok);
+  $hasil = $barang->tambahData($kode, $nama, $kategori, $harga, $stok);
 
+if ($hasil) {
     header("Location: index.php");
     exit;
+} else {
+    die("Gagal menambahkan barang. Periksa query database.");
+}   
 }
 ?>
 

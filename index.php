@@ -12,6 +12,7 @@ $koneksi = new Koneksi();
 $barang = new BarangATK($koneksi);
 
 $data = $barang->tampilkanData();
+$riwayat = $_SESSION['riwayat_aktivitas'] ?? [];
 ?>
 
 <!DOCTYPE html>
@@ -76,6 +77,28 @@ $data = $barang->tampilkanData();
         </tr>
         <?php endwhile; ?>
 
+    </table>
+
+    <h3>Riwayat Aktivitas</h3>
+
+    <table>
+        <tr>
+            <th>No</th>
+            <th>Aktivitas</th>
+        </tr>
+
+        <?php if (empty($riwayat)): ?>
+        <tr>
+            <td colspan="2">Belum ada aktivitas.</td>
+        </tr>
+        <?php else: ?>
+            <?php foreach (array_reverse($riwayat) as $i => $aktivitas): ?>
+            <tr>
+                <td><?= $i + 1 ?></td>
+                <td><?= htmlspecialchars($aktivitas) ?></td>
+            </tr>
+            <?php endforeach; ?>
+        <?php endif; ?>
     </table>
 
 </div>
